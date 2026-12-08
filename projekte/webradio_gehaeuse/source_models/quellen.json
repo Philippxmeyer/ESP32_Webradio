@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-03",
+  "speaker_user_image": "/home/pi/Arduino/ESP32_Webradio/ESP32_Webradio/hardware/Bildschirmfoto 2026-12-03 um 06.29.40.png",
+  "speaker_sha256": "8cdd2a295bc939d318c74fbbc72998ecf0fbed430cbf50c9d37bb1ef4f4f0f89",
+  "speaker_dimensions_mm": {
+    "square_flange": 52.6,
+    "depth": 28.5,
+    "magnet_diameter": 39.4
+  },
+  "speaker_link": "https://www.amazon.de/dp/B09ZL4YCZ8",
+  "encoder_link": "https://www.amazon.de/dp/B09R41C1HR",
+  "encoder_dimensions_mm": {
+    "pcb_width": 31,
+    "pcb_height": 19,
+    "total_height": 22,
+    "knob_diameter": 14,
+    "knob_height": 17
+  },
+  "encoder_dimension_image": "encoder_2.jpg",
+  "oled": "https://www.berrybase.de/1.3-128x64-oled-display-sh1106-iic-i2c-interface-einfarbig-blau",
+  "oled_dimensions_mm": [
+    36,
+    34
+  ],
+  "notes": "Nutzerbild hat Vorrang vor Amazon-Text 53x22. TSP, Flanschdicke, Encoder-Achsversatz/Koerperhoehe und OLED-Glasposition nicht bemasst; Passproben und parametrisierte Sitze."
+}

@@ -1,0 +1,14 @@
+{
+  "revision": "B",
+  "sha256": {
+    "Webradio-S3.kicad_pcb": "b8424d1cae7dd1e68f02d475039f80c1bdeab70a580c41510abe8ad93ac0b1e0",
+    "Webradio-S3.kicad_sch": "d28c2774bdba129da31e8e35afbe7771f22407e4671011dd65039d96944274e6",
+    "DRC.json": "45aee725e86f3b5af6b95b0ea33812d1202b387c53ddac9c9d16a4a0e6fa0fa3",
+    "ERC.json": "a2491f3c7d54ef528c597f3aafa8108762a9ad739e1b8c0a2ed2b7f8a8ff53b9",
+    "preview/assembly-mini.png": "2341a5c780f3ca5ba5160d2a589a5b7eb13b49ffe6a98bdb160dd00d8f0235fb",
+    "preview/assembly-devkit.png": "2e78ce71273ff02b2f8da89dce99f04fa5c402f1a12e45c9a01c2a62cebba7f7",
+    "preview/assembly-bottom.png": "fe2aa17df19816a1c380449b7e80fafdcf69b1bcf8ce5f7f2ab127630a531269",
+    "preview/rev-b-overview.png": "2b4b8a91f9cdd892b476cef991c9c69d6eee676833fe030359541bcac0f31c97",
+    "fabrication/Webradio-S3-B_Silkscreen.gbo": "5898008169cb1de92064399edcecca6b9eed15268077fcf8c0325aa677d55a0d"
+  }
+}

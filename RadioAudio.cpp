@@ -4,6 +4,7 @@
 #include "Config.h"
 #include "Stations.h"
 #include <freertos/semphr.h>
+#include <esp_heap_caps.h>
 #include <stdlib.h>
 #include <string.h>
 namespace {
@@ -96,7 +97,10 @@ bool RadioAudio::begin(uint32_t station, const char* url, uint8_t volume) {
   metadataQueue = metadata_;
   resetMetadata(station, url);
   request(station, url, volume);
-  if (xTaskCreate(worker, "RadioAudio", 8192, this, 1, nullptr) != pdPASS) {
+  // Wi-Fi normally runs on core 0. Keep the stream reader on the application
+  // core, above the UI priority (1), below the library's decoder priority (4).
+  const BaseType_t audioCore = portNUM_PROCESSORS > 1 ? 1 : 0;
+  if (xTaskCreatePinnedToCore(worker, "RadioAudio", 8192, this, 2, nullptr, audioCore) != pdPASS) {
     vQueueDelete(commands_);
     vQueueDelete(metadata_);
     commands_ = nullptr;
@@ -128,12 +132,26 @@ void RadioAudio::worker(void* context) {
     vTaskDelete(nullptr);
     return;
   }
+  // setBufsize must run before connecttohost initializes the input buffer.
+  // Keep room for TLS/decoder allocations, including one contiguous 64 KiB block.
+  const uint32_t caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
+  const size_t freeHeap = heap_caps_get_free_size(caps);
+  const size_t largestBlock = heap_caps_get_largest_free_block(caps);
+  size_t ramBuffer = Config::AUDIO_BUFFER_RAM_BYTES;
+  while (ramBuffer > 16 * 1024 &&
+         (freeHeap < ramBuffer + Config::AUDIO_HEAP_RESERVE_BYTES ||
+          largestBlock < ramBuffer + 64 * 1024)) {
+    ramBuffer /= 2;
+  }
+  audio.setBufsize(ramBuffer, Config::AUDIO_BUFFER_PSRAM_BYTES);
+  Serial.printf("[Audio] Puffer angefordert: RAM %u, PSRAM %u Bytes\n",
+                unsigned(ramBuffer), unsigned(Config::AUDIO_BUFFER_PSRAM_BYTES));
   audio.forceMono(Config::AUDIO_MONO);
-  audio.setConnectionTimeout(1500, 3000);
+  audio.setConnectionTimeout(3000, 5000);
   Command current{};
   current.volume = Config::INITIAL_VOLUME;
   bool restart = true, wasConnected = false;
-  uint32_t lastAttempt = 0;
+  uint32_t lastAttempt = 0, lastDiagnostics = 0;
   for (;;) {
     Command next;
     if (xQueueReceive(self.commands_, &next, 0) == pdTRUE) {
@@ -161,6 +179,12 @@ void RadioAudio::worker(void* context) {
         self.status_ = ok ? AudioStatus::Connecting : AudioStatus::Retry;
       }
       audio.loop();
+      if (uint32_t(millis() - lastDiagnostics) >= Config::AUDIO_DIAGNOSTICS_MS) {
+        lastDiagnostics = millis();
+        Serial.printf("[Audio] RSSI %ld dBm, Puffer %u/%u Bytes, Heap %u Bytes\n",
+                      long(WiFi.RSSI()), unsigned(audio.inBufferFilled()),
+                      unsigned(audio.inBufferSize()), unsigned(heap_caps_get_free_size(caps)));
+      }
       if (audio.isRunning()) {
         self.status_ = AudioStatus::Playing;
         // Publish technical data at most once per second, outside the I2S callback.

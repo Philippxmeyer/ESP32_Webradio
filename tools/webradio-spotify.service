@@ -1,0 +1,14 @@
+[Unit]
+Description=Spotify Connect Bridge fuer ESP32 Webradio
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/Arduino/ESP32_Webradio/ESP32_Webradio/tools/spotify_bridge.py --librespot %h/.cargo/bin/librespot --name Webradio
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

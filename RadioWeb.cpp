@@ -68,7 +68,9 @@ void RadioWeb::readList() {
   cJSON_free(text);
 }
 void RadioWeb::receiveBody() {
-  if (!server_.hasRaw()) return;
+  // The upload callback also runs for multipart files, where raw() is invalid.
+  // Only JSON requests use the raw-body context; no hasRaw() API is required.
+  if (!server_.header("Content-Type").startsWith("application/json")) return;
   const auto& raw = server_.raw();
   if (raw.status == RAW_START) { body_ = ""; oversized_ = false; complete_ = false; }
   else if (raw.status == RAW_WRITE && !oversized_) {

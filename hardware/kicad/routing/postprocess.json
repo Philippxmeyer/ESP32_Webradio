@@ -1,0 +1,42 @@
+{
+  "width_repairs": [
+    {
+      "net": "ENC_DT",
+      "old_width_mm": 0.15,
+      "new_width_mm": 0.3,
+      "length_mm": 0.4013
+    },
+    {
+      "net": "ENC_DT",
+      "old_width_mm": 0.15,
+      "new_width_mm": 0.3,
+      "length_mm": 0.13604734470029176
+    }
+  ],
+  "corner_repairs": [
+    {
+      "net": "ENC_DT",
+      "x_mm": 121.3363,
+      "old_y_mm": 126.5262,
+      "new_y_mm": 126.43
+    },
+    {
+      "net": "ENC_DT",
+      "x_mm": 120.935,
+      "old_y_mm": 126.5262,
+      "new_y_mm": 126.43
+    },
+    {
+      "net": "ENC_DT",
+      "x_mm": 121.3363,
+      "old_y_mm": 126.5262,
+      "new_y_mm": 126.43
+    },
+    {
+      "net": "ENC_DT",
+      "x_mm": 120.935,
+      "old_y_mm": 126.5262,
+      "new_y_mm": 126.43
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "exports/01_gehaeuse.step": {
+    "bytes": 737723,
+    "sha256": "d0526d00009206900ee077076501c1cb929f38a44de7af39cbc81cc257699e5c"
+  },
+  "exports/01_gehaeuse.stl": {
+    "bytes": 759484,
+    "sha256": "8f038320515462793915539d6dccedc23f7c43917dc26f83e3d0b975834bd0bb"
+  },
+  "exports/02_lautsprecherdeckel.step": {
+    "bytes": 53213,
+    "sha256": "dc0b8d1a95e53bd0f5e05939b76bc4f7c6581ecc91029d84423dd11bb099ce6f"
+  },
+  "exports/02_lautsprecherdeckel.stl": {
+    "bytes": 145084,
+    "sha256": "680e744e577f4c61f6b58cf2425a0720ba144dfae52604505c036126de67e3f4"
+  },
+  "exports/03_elektronikdeckel.step": {
+    "bytes": 164305,
+    "sha256": "a95fc11462c941e38fe36e349b01b830faf2a6d702c6ae521c70e70b7da3ced8"
+  },
+  "exports/03_elektronikdeckel.stl": {
+    "bytes": 249384,
+    "sha256": "67eac30366948d45d3264016437d95458fab8da2d008a05f87899e5a3e4c3365"
+  },
+  "exports/04_lautsprecher_klemmrahmen.step": {
+    "bytes": 48907,
+    "sha256": "24b99d28fe9c548e6afdc4f66f5d500563f8cbad340d22132ad3f1fc2fb90503"
+  },
+  "exports/04_lautsprecher_klemmrahmen.stl": {
+    "bytes": 102484,
+    "sha256": "d938e2a3c5a9ab208c451a3707f77e68ccc9013b10cf077175d244129844ab81"
+  },
+  "exports/05_encoder_klemmleiste_1.step": {
+    "bytes": 37940,
+    "sha256": "a9971515d5c8c6376f43371de82b686b8b3f66fa4dc1399c4d5536a318ea5021"
+  },
+  "exports/05_encoder_klemmleiste_1.stl": {
+    "bytes": 51484,
+    "sha256": "cbca21779f99fe22cff3be71a40c78f9845fd5c997342c46310d3cf43d7e300e"
+  },
+  "exports/05_encoder_klemmleiste_2.step": {
+    "bytes": 37940,
+    "sha256": "2c03c1328d0727444da8e6a01cce1a65cf8f9b66a0c20f6196131b40e86da4e9"
+  },
+  "exports/05_encoder_klemmleiste_2.stl": {
+    "bytes": 51484,
+    "sha256": "5c67f8464edaae4c952765edbb203e6085f2fd9f2c70d1551308e56eab5218b4"
+  },
+  "exports/06_oled_klemmleiste_1.step": {
+    "bytes": 38054,
+    "sha256": "db324cfd0f9d425f8a0433788ba0557283af94fab8bf9fc3b39bc64216e01f41"
+  },
+  "exports/06_oled_klemmleiste_1.stl": {
+    "bytes": 51484,
+    "sha256": "1aff125c53165866aa412e5bc6c4d70dad595cced962d9561180658f5da0cf03"
+  },
+  "exports/06_oled_klemmleiste_2.step": {
+    "bytes": 38054,
+    "sha256": "a68d29984dd7bb616f9bd90718c715ca167d3d08721f9bb1ed05c42e2276064c"
+  },
+  "exports/06_oled_klemmleiste_2.stl": {
+    "bytes": 51484,
+    "sha256": "a2626749e58ef0d2191f10af3fafb103f8ab6272c5970da0405dfb05a55cfa74"
+  },
+  "exports/07_passprobe_lautsprecher.step": {
+    "bytes": 252037,
+    "sha256": "8727d03c0da97e8f1385721ac28afbb928f570ec01936f698d3c48970e728073"
+  },
+  "exports/07_passprobe_lautsprecher.stl": {
+    "bytes": 244484,
+    "sha256": "15396eb90022d3e22f85bfcb68e704c4a41bbea959f0a90cd4623f5beee1e5b4"
+  },
+  "exports/08_passprobe_encoder.step": {
+    "bytes": 76072,
+    "sha256": "e6159201b6da6f645fe3127b5d447c41d71cc45f6dcc9e107f98c0181c1ffcd0"
+  },
+  "exports/08_passprobe_encoder.stl": {
+    "bytes": 152884,
+    "sha256": "534437fcc734ea4e8be23b0e068d2dc2dcd3ded8398e78f4d73704be5f7ee0e2"
+  },
+  "exports/09_passprobe_oled.step": {
+    "bytes": 216580,
+    "sha256": "6ba49e18314daba2d11e0b4fbb72dc8902d037b10672c636db8db5c9a0a7c5ae"
+  },
+  "exports/09_passprobe_oled.stl": {
+    "bytes": 107284,
+    "sha256": "46ed019f5411abfb7d2c280295293b378e281019b0bcdafe2bae8b25ef9310e7"
+  },
+  "exports/dichtungen_1zu1.svg": {
+    "bytes": 666,
+    "sha256": "d362e5e1449f2f4d61436e9d04544aaac254b5a0ea05cb97d6e778c281b55000"
+  },
+  "exports/montage.step": {
+    "bytes": 2202380,
+    "sha256": "e4d4d772456e650e9a3229af9969215544b9038530486c78b96ea2f6a952606b"
+  },
+  "exports/pruefbericht.json": {
+    "bytes": 7172,
+    "sha256": "4608072953a747d2824867eb3247ade04e6f2199117780761041e443f02ed0d2"
+  },
+  "previews/ansicht_innen-renderer.json": {
+    "bytes": 7029,
+    "sha256": "3b4b6de4d7f4db6ab013aeb75b2a103ad831cf37d830acf4572d7b88d4a20c59"
+  },
+  "previews/ansicht_innen.png": {
+    "bytes": 93583,
+    "sha256": "00e0b52a58621e19dc7207ca32fda6ce7e9a5edfd2e2414c92e67cf68bba243d"
+  },
+  "previews/ansicht_vorne-renderer.json": {
+    "bytes": 7029,
+    "sha256": "b3cfce069fdad1f06e263f48d7ea430d50f32cee48f8faa2b93ad7d1637bc48d"
+  },
+  "previews/ansicht_vorne.png": {
+    "bytes": 102320,
+    "sha256": "f1393e28455ba92c99d33201366f53f3d6d9e794087d6cfd0f1bb3f88ba74ae5"
+  },
+  "previews/masse.svg": {
+    "bytes": 1027,
+    "sha256": "35ffc7dd3604fd7980a87b078303257e25a80e7780702544d3593d34aebd4858"
+  },
+  "previews/schnitt_lautsprecher-renderer.json": {
+    "bytes": 7036,
+    "sha256": "0eed9adfc30165ab10189b420b5b97cff4780930dfe2cfbae0c5bc2f9d6ed5e0"
+  },
+  "previews/schnitt_lautsprecher.png": {
+    "bytes": 113326,
+    "sha256": "f50b8480a6432ed496bebeb671ad059943702a0e9c295144e1af23f9f19dd065"
+  },
+  "source_models/S3-DevKitC-TH.step": {
+    "bytes": 923067,
+    "sha256": "91ce50c77bff04b26d8b767baf229435dc0c9416e4b5fe08a753d6ff6d760a99"
+  },
+  "source_models/S3-Zero-SMD.step": {
+    "bytes": 361141,
+    "sha256": "68ac777a930a20eaa7e430a12238f3749eed75c9b0b5a9e660256f0b4f1093a0"
+  },
+  "source_models/encoder_0.jpg": {
+    "bytes": 55971,
+    "sha256": "c555f43802203ba47a7b442be07e7c2e7480b6ce03ec327f53be720a2b8d8c14"
+  },
+  "source_models/encoder_1.jpg": {
+    "bytes": 108890,
+    "sha256": "5504d255aff19ad4f2ea6c41b5e8beaadf341f3151ad6b5994cc9b835dbbad2e"
+  },
+  "source_models/encoder_2.jpg": {
+    "bytes": 70603,
+    "sha256": "e7f56743c459290334fdefacf887da4a23b5d9810693268de4b510c4902fe54b"
+  },
+  "source_models/encoder_3.jpg": {
+    "bytes": 68808,
+    "sha256": "1202786edc3325de221b69cd9a1d358d7432c69b60907490a9c9954a0fab5c42"
+  },
+  "source_models/encoder_ansicht.jpg": {
+    "bytes": 48338,
+    "sha256": "c367b8c0558b008e23d8b04e1460fd6214f4bd725e56d9912dcaf1a2be6bf7b2"
+  },
+  "source_models/encoder_masse.jpg": {
+    "bytes": 90156,
+    "sha256": "4c92e46ee4a4c05a05a97eb0eb1848fc6a23621e0e69211bae9a4bf93baf77f7"
+  },
+  "source_models/lautsprecher_nutzer.png": {
+    "bytes": 2274620,
+    "sha256": "8cdd2a295bc939d318c74fbbc72998ecf0fbed430cbf50c9d37bb1ef4f4f0f89"
+  },
+  "source_models/quellen.json": {
+    "bytes": 990,
+    "sha256": "c8c87f1fd626706c35bbb63003502f52c781d0c68c9b98ea1ac98c1cad2c9320"
+  },
+  "gehaeuse.py": {
+    "bytes": 17297,
+    "sha256": "093ca56f461ab1f115b91fe70fb84fad00a177283dc63ceaea68f892f082b708"
+  },
+  "praesentation.py": {
+    "bytes": 19179,
+    "sha256": "475506fa2677c57d457e9958b341f36f1c8c07fa81d2a9dc7c0dbd3d8809c90c"
+  },
+  "montage_druck.html": {
+    "bytes": 13220,
+    "sha256": "40d7571181035e3bbcf8572f34ff70a92a079d46eb3847e3c74990d4f61621cd"
+  }
+}

@@ -19,7 +19,8 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs/images/oled"
 SOURCES = ["RadioDisplay.cpp", "RadioDisplay.h", "StreamMetadata.cpp",
-           "StreamMetadata.h", "StationMenu.h", "Stations.h", "Config.h", "OledText.h"]
+           "StreamMetadata.h", "StationMenu.h", "Stations.h", "Config.h", "OledText.h",
+           "wifi-config.example.h"]
 FRAMES = [
     ("01-swr3-wiedergabe", "SWR3: Wiedergabe"),
     ("02-swr3-laufschrift", "SWR3: Laufschrift"),
@@ -243,6 +244,8 @@ def main():
         work=Path(directory)
         for name in SOURCES:
             shutil.copy2(ROOT/name,work/name)
+        # Display demos use placeholders and never read private WLAN credentials.
+        shutil.copy2(work/"wifi-config.example.h",work/"wifi-config.h")
         for name,text in STUBS.items():
             (work/name).write_text(text)
         (work/"main.cpp").write_text(MAIN)

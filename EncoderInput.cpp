@@ -12,9 +12,8 @@ void EncoderInput::range(long maximum, long value, bool wrap) {
   encoder_.setEncoderValue(value);
   encoder_.encoderChanged();
 }
-bool EncoderInput::clicked() {
-  // The library's click helper waits for release. Poll its raw state instead
-  // and debounce without waiting, so long presses cannot freeze the UI.
+EncoderInput::ButtonEvent EncoderInput::buttonEvent() {
+  // Poll and debounce without waiting so holding the button cannot block the UI.
   const uint32_t now = millis();
   const bool down = encoder_.isEncoderButtonDown();
   if (down != rawButton_) {
@@ -23,7 +22,21 @@ bool EncoderInput::clicked() {
   }
   if (stableButton_ != rawButton_ && uint32_t(now - buttonChangedAt_) >= 30) {
     stableButton_ = rawButton_;
-    return !stableButton_; // one click on debounced release
+    if (stableButton_) {
+      pressedAt_ = now;
+      return ButtonEvent::Pressed;
+    }
+    const bool clicked = !pressHandled_;
+    pressHandled_ = false;
+    if (clicked) return ButtonEvent::Clicked;
   }
-  return false;
+  if (stableButton_ && rawButton_ && !pressHandled_ &&
+      uint32_t(now - pressedAt_) >= Config::ENCODER_LONG_PRESS_MS) {
+    pressHandled_ = true;
+    return ButtonEvent::LongPressed;
+  }
+  // A consumed press may bounce back up before becoming debounced.
+  if (!stableButton_ && !rawButton_ && uint32_t(now - buttonChangedAt_) >= 30)
+    pressHandled_ = false;
+  return ButtonEvent::None;
 }

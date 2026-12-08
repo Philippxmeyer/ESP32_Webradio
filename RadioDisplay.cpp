@@ -54,7 +54,7 @@ void RadioDisplay::line(const char* text, int16_t y, uint32_t elapsed) {
 }
 void RadioDisplay::render(size_t station, const StationMenu& menu, uint8_t volume,
                           bool selecting, uint32_t remaining, AudioStatus status,
-                          const StreamMetadata& metadata) {
+                          const StreamMetadata& metadata, bool muted) {
   if (!canvas_) return;
   const uint32_t now = millis();
   if (Config::OLED_SH1106) sh1106_.clearDisplay(); else ssd1306_.clearDisplay();
@@ -152,8 +152,13 @@ void RadioDisplay::render(size_t station, const StationMenu& menu, uint8_t volum
     }
     if (status != AudioStatus::Playing) line(statusText(status), 48, 0);
   }
-  // The only volume indication, at the very bottom in both views.
-  canvas_->drawRect(0, 59, 128, 5, 1);
-  canvas_->fillRect(1, 60, (126 * volume) / Config::MAX_VOLUME, 3, 1);
+  // Volume or mute indication at the very bottom in both views.
+  if (muted) {
+    canvas_->setCursor(49, 57);
+    canvas_->print("STUMM");
+  } else {
+    canvas_->drawRect(0, 59, 128, 5, 1);
+    canvas_->fillRect(1, 60, (126 * volume) / Config::MAX_VOLUME, 3, 1);
+  }
   if (Config::OLED_SH1106) sh1106_.display(); else ssd1306_.display();
 }

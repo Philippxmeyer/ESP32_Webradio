@@ -1,0 +1,7 @@
+#VRML V2.0 utf8
+# Simplified assembly envelope; generated for Webradio S3.
+Transform { translation 0.0 -1.5 0.4921259842519685 children [ Shape { appearance Appearance { material Material { diffuseColor 0.035 0.04 0.05 } } geometry Box { size 1.0 4.0 0.984251968503937 } } ] }
+Transform { translation 0.0 -0.0 1.141732283464567 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.55 0.18 } } geometry Box { size 0.2559055118110236 0.2559055118110236 3.543307086614173 } } ] }
+Transform { translation 0.0 -1.0 1.141732283464567 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.55 0.18 } } geometry Box { size 0.2559055118110236 0.2559055118110236 3.543307086614173 } } ] }
+Transform { translation 0.0 -2.0 1.141732283464567 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.55 0.18 } } geometry Box { size 0.2559055118110236 0.2559055118110236 3.543307086614173 } } ] }
+Transform { translation 0.0 -3.0 1.141732283464567 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.55 0.18 } } geometry Box { size 0.2559055118110236 0.2559055118110236 3.543307086614173 } } ] }

@@ -13,6 +13,8 @@ public:
   void update();
 private:
   void volumeMode();
+  void requestAudio();
+  void setMuted(bool muted);
   void stationsChanged();
   void saveSettings(uint32_t now);
   Preferences preferences_;
@@ -27,7 +29,7 @@ private:
   size_t station_ = 0;
   StationMenu menu_;
   uint8_t volume_ = Config::INITIAL_VOLUME;
-  bool selecting_ = false, dirty_ = true;
+  bool muted_ = false, selecting_ = false, dirty_ = true;
   uint32_t lastActivity_ = 0, lastFrame_ = 0;
 };
 
