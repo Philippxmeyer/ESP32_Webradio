@@ -1,0 +1,43 @@
+2026-12-03 05:55:10.348 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-03 05:55:10.349 INFO   Hardware: 4 CPU cores, 3239 MB RAM
+2026-12-03 05:55:10.609 INFO   [CFA9DA\CC5399] Loading board file 'Webradio-S3.dsn'...
+2026-12-03 05:55:10.624 INFO   [CFA9DA\CC5399] Job 'CFA9DA\CC5399' started at 2026-12-03T04:55:10.624789568Z.
+2026-12-03 05:55:10.650 INFO   [CFA9DA\CC5399] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-03 05:55:10.653 INFO   [CFA9DA\CC5399] Fanout stage started on board '95a1921ec59d42d08d9d11e9e513e162' with 17 of 24 SMD pins needing fanout (0 already connected, 7 netless, 0 ignored).
+2026-12-03 05:55:10.653 INFO   BGA detector: evaluated 4 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-03 05:55:10.653 INFO   [CFA9DA\CC5399] BGA detector: evaluated 4 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-03 05:55:10.717 INFO   [CFA9DA\CC5399] Fanout pass #1 on board 'a0c8b8e50ebc2ee4296bea51f06caf27' completed in 0.06 seconds with 15 SMD pins fanouted, 1 not routed, 0 insert errors, +11 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-03 05:55:10.727 INFO   [CFA9DA\CC5399] Fanout pass #2 on board 'a0c8b8e50ebc2ee4296bea51f06caf27' completed in 0.01 seconds with 0 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-03 05:55:10.728 INFO   [CFA9DA\CC5399] Fanout stage completed: started with 17 total SMD pins, completed in 0.08 seconds, escaped pins: 16/17 (94.1%), using 0.08 total CPU seconds, 0.03 GB total allocated, and 125.4 MB peak heap usage.
+2026-12-03 05:55:10.732 INFO   [CFA9DA\CC5399] Auto-routing stage started on board 'a0c8b8e50ebc2ee4296bea51f06caf27' with baseline score 68.38 for 35 unrouted items.
+2026-12-03 05:55:11.418 INFO   [CFA9DA\CC5399] Auto-routing pass #1 on board 'a0c8b8e50ebc2ee4296bea51f06caf27' was completed in 0.68 seconds with score 794.87 (6 unrouted and 0 violations).
+2026-12-03 05:55:12.206 INFO   [CFA9DA\CC5399] Auto-routing pass #2 on board '3b42a327d275e9992e25fb65a5f5f219' was completed in 0.78 seconds with score 794.87 (6 unrouted and 0 violations).
+2026-12-03 05:55:12.531 INFO   [CFA9DA\CC5399] Auto-routing pass #3 on board 'a1472417cbc99d487635f81248a0733d' was completed in 0.31 seconds with score 897.44 (3 unrouted and 0 violations).
+2026-12-03 05:55:12.747 INFO   [CFA9DA\CC5399] Auto-routing pass #4 on board '95762f8a006a032b9d9139a9e7d71747' was completed in 0.20 seconds with score 829.06 (5 unrouted and 0 violations).
+2026-12-03 05:55:13.381 INFO   [CFA9DA\CC5399] Auto-routing pass #5 on board '930e2d6342e24e24693562252f7aad50' was completed in 0.62 seconds with score 829.06 (5 unrouted and 0 violations).
+2026-12-03 05:55:13.745 INFO   [CFA9DA\CC5399] Auto-routing pass #6 on board 'f35c4005b06ffea56bfc5efb3505a062' was completed in 0.35 seconds with score 829.06 (5 unrouted and 0 violations).
+2026-12-03 05:55:13.992 INFO   [CFA9DA\CC5399] Auto-routing pass #7 on board '5ec4efcb29bdccc3c42c293eb0c9eabc' was completed in 0.24 seconds with score 965.81 (1 unrouted and 0 violations).
+2026-12-03 05:55:14.020 INFO   [CFA9DA\CC5399] Auto-routing pass #8 on board '81f5a1c29b2f858890796a15e8168bf0' was completed in 0.02 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-03 05:55:14.036 INFO   [CFA9DA\CC5399] Auto-routing pass #9 on board 'ffd1941525532b0d141064ba36d0e56a' was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-03 05:55:14.053 INFO   [CFA9DA\CC5399] Auto-routing stage completed: started with 39 unrouted nets, completed in 3.40 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 76.7 MB peak heap usage.
+2026-12-03 05:55:14.069 INFO   [CFA9DA\CC5399] Optimization stage started on board '93423ebc1eac5de5bc4aa91cb81bc55a'. Baseline router score: 1000.00, optimizer score: 119.93, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:15.622 INFO   [CFA9DA\CC5399] Optimizer pass #1 on board 'a92cbbd3ed473348a8d3a9bc05eae803' was completed in 1.53 seconds with the score of 148.93 (0 unrouted and 0 violations).
+2026-12-03 05:55:15.634 INFO   [CFA9DA\CC5399] Optimizer pass #1: optimizer score 119.93 -> 148.93 (IMPROVED, 24.1821%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:17.284 INFO   [CFA9DA\CC5399] Optimizer pass #2 on board '2da610b1be4ddb1214c6a87c47f07cff' was completed in 1.63 seconds with the score of 212.63 (0 unrouted and 0 violations).
+2026-12-03 05:55:17.296 INFO   [CFA9DA\CC5399] Optimizer pass #2: optimizer score 148.93 -> 212.63 (IMPROVED, 42.7662%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:19.845 INFO   [CFA9DA\CC5399] Optimizer pass #3 on board '8c57f1436cf4869b097fb8949de88681' was completed in 2.53 seconds with the score of 401.78 (0 unrouted and 0 violations).
+2026-12-03 05:55:19.857 INFO   [CFA9DA\CC5399] Optimizer pass #3: optimizer score 212.63 -> 401.78 (IMPROVED, 88.9625%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:21.820 INFO   [CFA9DA\CC5399] Optimizer pass #4 on board 'f816eed9b9b12fe1a2491990973bf04b' was completed in 1.95 seconds with the score of 412.57 (0 unrouted and 0 violations).
+2026-12-03 05:55:21.831 INFO   [CFA9DA\CC5399] Optimizer pass #4: optimizer score 401.78 -> 412.57 (IMPROVED, 2.6859%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:23.683 INFO   [CFA9DA\CC5399] Optimizer pass #5 on board 'd14ad14167de329610d4dac758644555' was completed in 1.84 seconds with the score of 401.95 (0 unrouted and 0 violations).
+2026-12-03 05:55:23.685 INFO   [CFA9DA\CC5399] Optimizer pass #5 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 412.57, incomplete connections: 0, clearance violations: 0).
+2026-12-03 05:55:23.699 INFO   [CFA9DA\CC5399] Optimizer pass #5: optimizer score 412.57 -> 401.95 (REGRESSED, -2.5762%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:27.942 INFO   [CFA9DA\CC5399] Optimizer pass #6 on board 'cc395385d5ae57ae936cfb53129acde3' was completed in 4.23 seconds with the score of 401.64 (0 unrouted and 0 violations).
+2026-12-03 05:55:27.944 INFO   [CFA9DA\CC5399] Optimizer pass #6 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 412.57, incomplete connections: 0, clearance violations: 0).
+2026-12-03 05:55:27.957 INFO   [CFA9DA\CC5399] Optimizer pass #6: optimizer score 412.57 -> 401.64 (REGRESSED, -2.6515%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-03 05:55:27.957 INFO   [CFA9DA\CC5399] Stopping optimizer because the improvement in this pass (0.0000%) is below the threshold (2.50%).
+2026-12-03 05:55:28.239 INFO   [CFA9DA\CC5399] Step slide: 9 of 216 tried moves kept in 4 passes, trace length 816.23 -> 815.84 mm, bends 117 -> 117, vias 9 -> 9, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.28 seconds using 0.28 CPU seconds.
+2026-12-03 05:55:28.246 INFO   [CFA9DA\CC5399] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 119.93, final router score: 1000.00, final optimizer score: 413.17, completed in 14.18 seconds, using 24.28 total CPU seconds, 11.67 GB total allocated, and 135.0 MB peak heap usage.
+2026-12-03 05:55:28.248 INFO   [CFA9DA\CC5399] Job 'CFA9DA\CC5399' finished with state: COMPLETED (elapsed: 17.62 seconds, finished at UTC: 2026-12-03T04:55:28.248749544Z).
+2026-12-03 05:55:28.254 INFO   Saving output file '/home/pi/Arduino/ESP32_Webradio/ESP32_Webradio/hardware/kicad/routing/Webradio-S3.ses' (SES)...
+2026-12-03 05:55:28.254 INFO   Successfully saved output file '/home/pi/Arduino/ESP32_Webradio/ESP32_Webradio/hardware/kicad/routing/Webradio-S3.ses' (13146 bytes).

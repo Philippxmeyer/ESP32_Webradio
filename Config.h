@@ -3,14 +3,19 @@
 
 #include <Arduino.h>
 
+#if __has_include("wifi-config.h")
+#include "wifi-config.h"
+#else
+#error "wifi-config.h fehlt: wifi-config.example.h kopieren und WLAN-Zugangsdaten eintragen."
+#endif
+
 namespace Config {
 
 // ------------------------------------------------------------
 // WLAN
 // ------------------------------------------------------------
 
-constexpr char WIFI_SSID[] = "DEIN_WLAN";
-constexpr char WIFI_PASSWORD[] = "DEIN_PASSWORT";
+// WLAN-Zugangsdaten werden aus der lokalen wifi-config.h eingebunden.
 
 
 // ------------------------------------------------------------
@@ -101,6 +106,15 @@ constexpr int I2S_DOUT = 11;
 
 constexpr bool AUDIO_MONO = true;
 
+// Eingabepuffer fuer komprimierte Audiodaten (vor der ersten Verbindung).
+// Ohne PSRAM: bis 64 KiB; bei wenig freiem Heap automatisch kleiner.
+// Mit PSRAM: 640 KiB; die Bibliothek faellt sonst auf den RAM-Puffer zurueck.
+// Ein kleiner Teil bleibt bibliotheksintern fuer komplette Frames reserviert.
+constexpr size_t AUDIO_BUFFER_RAM_BYTES = 64 * 1024;
+constexpr size_t AUDIO_BUFFER_PSRAM_BYTES = 640 * 1024;
+constexpr size_t AUDIO_HEAP_RESERVE_BYTES = 128 * 1024; // TLS, Decoder, Webserver
+constexpr uint32_t AUDIO_DIAGNOSTICS_MS = 10000;
+
 
 // ------------------------------------------------------------
 // Lautstärke
@@ -113,6 +127,9 @@ constexpr uint8_t INITIAL_VOLUME = 8;
 // ------------------------------------------------------------
 // Bedienung
 // ------------------------------------------------------------
+
+// Langer Tastendruck schaltet nach 800 ms stumm.
+constexpr uint32_t ENCODER_LONG_PRESS_MS = 800;
 
 // Menü nach 5 Sekunden ohne Bedienung verlassen.
 constexpr uint32_t SELECTION_TIMEOUT_MS = 5000;

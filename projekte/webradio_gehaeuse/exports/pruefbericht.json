@@ -1,0 +1,292 @@
+{
+  "cadquery": "2.8.0",
+  "parameters": {
+    "width": 180,
+    "height": 108,
+    "depth": 92,
+    "lid": 4,
+    "wall": 4,
+    "partition_x": 94,
+    "partition_t": 6,
+    "baffle": 10,
+    "grille": 2,
+    "speaker_x": 49,
+    "speaker_y": 54,
+    "speaker_size": 52.6,
+    "speaker_depth": 28.5,
+    "speaker_aperture": 51.5,
+    "speaker_clamp_clearance": 54,
+    "speaker_clamp_z": 12.4,
+    "pilot": 2.5,
+    "encoder_x": 132,
+    "encoder_y": 30,
+    "encoder_seat_z": 10,
+    "oled_x": 135,
+    "oled_y": 77,
+    "oled_seat_z": 6
+  },
+  "checks": {
+    "Lautsprecher_Huelle_interference_mm3": 0,
+    "OLED_PCB_interference_mm3": 0,
+    "KY040_Huelle_interference_mm3": 0,
+    "Traegerplatine_interference_mm3": 0,
+    "DevKit_Huelle_interference_mm3": 0,
+    "Mini_Huelle_interference_mm3": 0,
+    "open_feed_leak_detected": true,
+    "lid_screw_alignment": "passed",
+    "USB_plug_clearance_both_variants": "passed, simplified11x6mm plug body",
+    "ideal_seal_topology": "one isolated speaker air volume; no path to exterior or electronics",
+    "speaker_geometric_air_l": 0.7051669800269614,
+    "speaker_conservative_net_l": 0.6376516673945655,
+    "driver_displacement": "conservative envelope; real basket air not subtracted precisely",
+    "outer_mm": [
+      180,
+      108,
+      96
+    ],
+    "external_wall_mm": 4,
+    "divider_mm": 6,
+    "gasket_groove_mm": [
+      2.2,
+      1.5
+    ],
+    "gasket_nominal_mm": [
+      2,
+      2
+    ],
+    "speaker_grille_clearance_to_flange_mm": 8.7,
+    "blind_speaker_pilot_floor_mm": 3,
+    "rear_pilot_depth_mm": 10,
+    "pcb_underboard_gap_mm": 14,
+    "hardware_fit": "not physically tested",
+    "airtightness": "requires sealant, closed-cell gaskets and leak test; mesh closure alone is not airtightness",
+    "limits": [
+      "speaker flange thickness assumed1.6mm",
+      "encoder sleeve9.6 and body height/offset assumed; fit coupon supplied",
+      "OLED glass alignment/stack not specified by vendor; fit coupon supplied",
+      "Fs Qts Vas not published; no claimed F3/Qtc"
+    ]
+  },
+  "parts": {
+    "01_gehaeuse": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 440078.4763492222,
+      "bounds_mm": {
+        "xmin": 0.0,
+        "xmax": 180.0000001,
+        "ymin": 0.0,
+        "ymax": 108.0,
+        "zmin": 0.0,
+        "zmax": 92.0
+      },
+      "step_bytes": 737723,
+      "stl_bytes": 759484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 15188,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "02_lautsprecherdeckel": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 42761.26018245445,
+      "bounds_mm": {
+        "xmin": 0.0,
+        "xmax": 99.8,
+        "ymin": 0.0,
+        "ymax": 108.0,
+        "zmin": 0.0,
+        "zmax": 4.0
+      },
+      "step_bytes": 53213,
+      "stl_bytes": 145084,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 2900,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "03_elektronikdeckel": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 36111.860058259736,
+      "bounds_mm": {
+        "xmin": 100.2,
+        "xmax": 180.0,
+        "ymin": 0.0,
+        "ymax": 108.0,
+        "zmin": 0.0,
+        "zmax": 18.0
+      },
+      "step_bytes": 164305,
+      "stl_bytes": 249384,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 4986,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "04_lautsprecher_klemmrahmen": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 7656.005882391858,
+      "bounds_mm": {
+        "xmin": 14.0,
+        "xmax": 84.0,
+        "ymin": 19.0,
+        "ymax": 89.0,
+        "zmin": 0.0,
+        "zmax": 3.0
+      },
+      "step_bytes": 48907,
+      "stl_bytes": 102484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 2048,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "05_encoder_klemmleiste_1": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 518.9495613475224,
+      "bounds_mm": {
+        "xmin": 113.0,
+        "xmax": 161.0,
+        "ymin": 18.5,
+        "ymax": 22.5,
+        "zmin": 0.0,
+        "zmax": 3.0
+      },
+      "step_bytes": 37940,
+      "stl_bytes": 51484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 1028,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "05_encoder_klemmleiste_2": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 518.9495613475224,
+      "bounds_mm": {
+        "xmin": 113.0,
+        "xmax": 161.0,
+        "ymin": 37.5,
+        "ymax": 41.5,
+        "zmin": 0.0,
+        "zmax": 3.0
+      },
+      "step_bytes": 37940,
+      "stl_bytes": 51484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 1028,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "06_oled_klemmleiste_1": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 488.9495613475224,
+      "bounds_mm": {
+        "xmin": 115.75,
+        "xmax": 119.25,
+        "ymin": 51.0,
+        "ymax": 103.0,
+        "zmin": 0.0,
+        "zmax": 3.0
+      },
+      "step_bytes": 38054,
+      "stl_bytes": 51484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 1028,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "06_oled_klemmleiste_2": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 488.9495613475224,
+      "bounds_mm": {
+        "xmin": 150.75,
+        "xmax": 154.25,
+        "ymin": 51.0,
+        "ymax": 103.0,
+        "zmin": 0.0,
+        "zmax": 3.0
+      },
+      "step_bytes": 38054,
+      "stl_bytes": 51484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 1028,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "07_passprobe_lautsprecher": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 42230.43856743297,
+      "bounds_mm": {
+        "xmin": 10.0,
+        "xmax": 88.0,
+        "ymin": 15.0,
+        "ymax": 93.0,
+        "zmin": 0.0,
+        "zmax": 11.1
+      },
+      "step_bytes": 252037,
+      "stl_bytes": 244484,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 4888,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "08_passprobe_encoder": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 10488.765891683812,
+      "bounds_mm": {
+        "xmin": 0.0,
+        "xmax": 50.0,
+        "ymin": -2.6645352591003757e-15,
+        "ymax": 26.0,
+        "zmin": 0.0,
+        "zmax": 11.8
+      },
+      "step_bytes": 76072,
+      "stl_bytes": 152884,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 3056,
+        "open_or_nonmanifold_edges": 0
+      }
+    },
+    "09_passprobe_oled": {
+      "solid_count": 1,
+      "valid": true,
+      "volume_mm3": 12623.891543034768,
+      "bounds_mm": {
+        "xmin": 0.0,
+        "xmax": 47.0,
+        "ymin": 0.0,
+        "ymax": 52.0,
+        "zmin": 0.0,
+        "zmax": 10.0
+      },
+      "step_bytes": 216580,
+      "stl_bytes": 107284,
+      "step_roundtrip": "passed",
+      "mesh": {
+        "triangles": 2144,
+        "open_or_nonmanifold_edges": 0
+      }
+    }
+  }
+}

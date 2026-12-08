@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/pi/Arduino/ESP32_Webradio/ESP32_Webradio/hardware/kicad/Webradio-S3.kicad_sch</source>
+    <date>2026-12-03T06:18:44+0100</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Webradio S3 carrier</title>
+        <company/>
+        <rev>B</rev>
+        <date>2026-12-03</date>
+        <source>Webradio-S3.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>470uF 10V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_C1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>980ef745-0f96-41fa-865d-556b4db7e310</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100nF 16V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_C2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1fbd4e35-2ed4-4970-910e-157c10a9a487</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>10uF 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_C3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7ed0f6a-e717-41cc-bc64-8da394b0f693</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>10uF 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_C4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f5c25d05-37a3-47de-8664-636d799a0858</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M2.5</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_H1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e0601453-1bf0-410d-9224-6a98071c1c3d</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M2.5</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_H2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>390f69dc-7423-4419-b9d2-08b536f2ce70</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M2.5</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_H3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dbcc9ba7-bd86-480a-b30b-ebd7f08d8f30</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M2.5</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_H4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1b5577a-ce2b-451b-889b-83c92b6d99e5</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>5V IN</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_J1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67644623-f54a-469c-b3d9-16b700b359bd</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>OLED XH-4 / BOTTOM</value>
+      <footprint>Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_J2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>929417b4-d234-4f72-89d0-a9d9472fe4a5</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>ENCODER XH-5 / BOTTOM</value>
+      <footprint>Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_J3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c202bda5-74a3-44a5-95f9-a3c65546e924</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>S3 DevKitC TH OR S3-Zero SMD</value>
+      <footprint>Webradio:ESP32_S3_DevKitC_TH_or_Zero_SMD</footprint>
+      <fields>
+        <field name="Footprint">Webradio:ESP32_S3_DevKitC_TH_or_Zero_SMD</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_U1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f14b0f28-ea0e-4206-93be-23ea9b78a663</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>MAX98357A Adafruit #3006</value>
+      <footprint>Webradio:Adafruit_MAX98357A_Socket</footprint>
+      <fields>
+        <field name="Footprint">Webradio:Adafruit_MAX98357A_Socket</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Webradio" part="Block_U2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Webradio-S3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04629395-f7f8-4758-bfa8-2930ee2aeae6</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Webradio" part="Block_C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">470uF 10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 16V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10uF 10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_C4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10uF 10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_H1">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M2.5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Webradio" part="Block_H2">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M2.5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Webradio" part="Block_H3">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M2.5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Webradio" part="Block_H4">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M2.5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Webradio" part="Block_J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">5V IN</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+5V" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">OLED XH-4 / BOTTOM</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="VCC" type="passive"/>
+        <pin num="3" name="SCL" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_J3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">ENCODER XH-5 / BOTTOM</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="VCC" type="passive"/>
+        <pin num="3" name="SW" type="passive"/>
+        <pin num="4" name="DT" type="passive"/>
+        <pin num="5" name="CLK" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">S3 DevKitC TH OR S3-Zero SMD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="TH_3V3" type="passive"/>
+        <pin num="2" name="TH_3V3" type="passive"/>
+        <pin num="3" name="TH_EN" type="passive"/>
+        <pin num="4" name="TH_GPIO4" type="passive"/>
+        <pin num="5" name="TH_GPIO5" type="passive"/>
+        <pin num="6" name="TH_GPIO6" type="passive"/>
+        <pin num="7" name="TH_GPIO7" type="passive"/>
+        <pin num="8" name="TH_GPIO15" type="passive"/>
+        <pin num="9" name="TH_GPIO16" type="passive"/>
+        <pin num="10" name="TH_GPIO17" type="passive"/>
+        <pin num="11" name="TH_GPIO18" type="passive"/>
+        <pin num="12" name="TH_GPIO8" type="passive"/>
+        <pin num="13" name="TH_GPIO3" type="passive"/>
+        <pin num="14" name="TH_GPIO46" type="passive"/>
+        <pin num="15" name="TH_GPIO9" type="passive"/>
+        <pin num="16" name="TH_GPIO10" type="passive"/>
+        <pin num="17" name="TH_GPIO11" type="passive"/>
+        <pin num="18" name="TH_GPIO12" type="passive"/>
+        <pin num="19" name="TH_GPIO13" type="passive"/>
+        <pin num="20" name="TH_GPIO14" type="passive"/>
+        <pin num="21" name="TH_5V" type="passive"/>
+        <pin num="22" name="TH_GND" type="passive"/>
+        <pin num="23" name="TH_GND" type="passive"/>
+        <pin num="24" name="TH_GND" type="passive"/>
+        <pin num="25" name="TH_GPIO19" type="passive"/>
+        <pin num="26" name="TH_GPIO20" type="passive"/>
+        <pin num="27" name="TH_GPIO21" type="passive"/>
+        <pin num="28" name="TH_GPIO47" type="passive"/>
+        <pin num="29" name="TH_GPIO48" type="passive"/>
+        <pin num="30" name="TH_GPIO45" type="passive"/>
+        <pin num="31" name="TH_GPIO0" type="passive"/>
+        <pin num="32" name="TH_GPIO35" type="passive"/>
+        <pin num="33" name="TH_GPIO36" type="passive"/>
+        <pin num="34" name="TH_GPIO37" type="passive"/>
+        <pin num="35" name="TH_GPIO38" type="passive"/>
+        <pin num="36" name="TH_GPIO39" type="passive"/>
+        <pin num="37" name="TH_GPIO40" type="passive"/>
+        <pin num="38" name="TH_GPIO41" type="passive"/>
+        <pin num="39" name="TH_GPIO42" type="passive"/>
+        <pin num="40" name="TH_GPIO2" type="passive"/>
+        <pin num="41" name="TH_GPIO1" type="passive"/>
+        <pin num="42" name="TH_GPIO44" type="passive"/>
+        <pin num="43" name="TH_GPIO43" type="passive"/>
+        <pin num="44" name="TH_GND" type="passive"/>
+        <pin num="101" name="SMD_5V" type="passive"/>
+        <pin num="102" name="SMD_GND" type="passive"/>
+        <pin num="103" name="SMD_3V3" type="passive"/>
+        <pin num="104" name="SMD_GPIO1" type="passive"/>
+        <pin num="105" name="SMD_GPIO2" type="passive"/>
+        <pin num="106" name="SMD_GPIO3" type="passive"/>
+        <pin num="107" name="SMD_GPIO4" type="passive"/>
+        <pin num="108" name="SMD_GPIO5" type="passive"/>
+        <pin num="109" name="SMD_GPIO6" type="passive"/>
+        <pin num="110" name="SMD_GPIO43" type="passive"/>
+        <pin num="111" name="SMD_GPIO44" type="passive"/>
+        <pin num="112" name="SMD_GPIO13" type="passive"/>
+        <pin num="113" name="SMD_GPIO12" type="passive"/>
+        <pin num="114" name="SMD_GPIO11" type="passive"/>
+        <pin num="115" name="SMD_GPIO10" type="passive"/>
+        <pin num="116" name="SMD_GPIO9" type="passive"/>
+        <pin num="117" name="SMD_GPIO8" type="passive"/>
+        <pin num="118" name="SMD_GPIO7" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Webradio" part="Block_U2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX98357A Adafruit #3006</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="SD_MODE" type="passive"/>
+        <pin num="4" name="GAIN" type="passive"/>
+        <pin num="5" name="DIN" type="passive"/>
+        <pin num="6" name="BCLK" type="passive"/>
+        <pin num="7" name="LRC" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Webradio">
+      <uri>/home/pi/Arduino/ESP32_Webradio/ESP32_Webradio/hardware/kicad/Webradio.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3" class="Default">
+      <node ref="C4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="VCC" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="VCC" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="TH_3V3" pintype="passive"/>
+      <node ref="U1" pin="103" pinfunction="SMD_3V3" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="TH_3V3" pintype="passive"/>
+    </net>
+    <net code="2" name="/+5V" class="Default">
+      <node ref="C1" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="+5V" pintype="passive"/>
+      <node ref="U1" pin="101" pinfunction="SMD_5V" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="TH_5V" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="VIN" pintype="passive"/>
+    </net>
+    <net code="3" name="/ENC_CLK" class="Default">
+      <node ref="J3" pin="5" pinfunction="CLK" pintype="passive"/>
+      <node ref="U1" pin="107" pinfunction="SMD_GPIO4" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="TH_GPIO4" pintype="passive"/>
+    </net>
+    <net code="4" name="/ENC_DT" class="Default">
+      <node ref="J3" pin="4" pinfunction="DT" pintype="passive"/>
+      <node ref="U1" pin="108" pinfunction="SMD_GPIO5" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="TH_GPIO5" pintype="passive"/>
+    </net>
+    <net code="5" name="/ENC_SW" class="Default">
+      <node ref="J3" pin="3" pinfunction="SW" pintype="passive"/>
+      <node ref="U1" pin="109" pinfunction="SMD_GPIO6" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="TH_GPIO6" pintype="passive"/>
+    </net>
+    <net code="6" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="U1" pin="102" pinfunction="SMD_GND" pintype="passive"/>
+      <node ref="U1" pin="22" pinfunction="TH_GND" pintype="passive"/>
+      <node ref="U1" pin="23" pinfunction="TH_GND" pintype="passive"/>
+      <node ref="U1" pin="24" pinfunction="TH_GND" pintype="passive"/>
+      <node ref="U1" pin="44" pinfunction="TH_GND" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="GND" pintype="passive"/>
+    </net>
+    <net code="7" name="/I2S_BCLK" class="Default">
+      <node ref="U1" pin="113" pinfunction="SMD_GPIO12" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="TH_GPIO12" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="BCLK" pintype="passive"/>
+    </net>
+    <net code="8" name="/I2S_DIN" class="Default">
+      <node ref="U1" pin="114" pinfunction="SMD_GPIO11" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="TH_GPIO11" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="DIN" pintype="passive"/>
+    </net>
+    <net code="9" name="/I2S_LRCLK" class="Default">
+      <node ref="U1" pin="112" pinfunction="SMD_GPIO13" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="TH_GPIO13" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="LRC" pintype="passive"/>
+    </net>
+    <net code="10" name="/OLED_SCL" class="Default">
+      <node ref="J2" pin="3" pinfunction="SCL" pintype="passive"/>
+      <node ref="U1" pin="116" pinfunction="SMD_GPIO9" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="TH_GPIO9" pintype="passive"/>
+    </net>
+    <net code="11" name="/OLED_SDA" class="Default">
+      <node ref="J2" pin="4" pinfunction="SDA" pintype="passive"/>
+      <node ref="U1" pin="117" pinfunction="SMD_GPIO8" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="TH_GPIO8" pintype="passive"/>
+    </net>
+    <net code="12" name="unconnected-(U1-SMD_GPIO1-Pad104)" class="Default">
+      <node ref="U1" pin="104" pinfunction="SMD_GPIO1" pintype="passive+no_connect"/>
+    </net>
+    <net code="13" name="unconnected-(U1-SMD_GPIO2-Pad105)" class="Default">
+      <node ref="U1" pin="105" pinfunction="SMD_GPIO2" pintype="passive+no_connect"/>
+    </net>
+    <net code="14" name="unconnected-(U1-SMD_GPIO3-Pad106)" class="Default">
+      <node ref="U1" pin="106" pinfunction="SMD_GPIO3" pintype="passive+no_connect"/>
+    </net>
+    <net code="15" name="unconnected-(U1-SMD_GPIO7-Pad118)" class="Default">
+      <node ref="U1" pin="118" pinfunction="SMD_GPIO7" pintype="passive+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(U1-SMD_GPIO10-Pad115)" class="Default">
+      <node ref="U1" pin="115" pinfunction="SMD_GPIO10" pintype="passive+no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(U1-SMD_GPIO43-Pad110)" class="Default">
+      <node ref="U1" pin="110" pinfunction="SMD_GPIO43" pintype="passive+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(U1-SMD_GPIO44-Pad111)" class="Default">
+      <node ref="U1" pin="111" pinfunction="SMD_GPIO44" pintype="passive+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(U1-TH_EN-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="TH_EN" pintype="passive+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(U1-TH_GPIO0-Pad31)" class="Default">
+      <node ref="U1" pin="31" pinfunction="TH_GPIO0" pintype="passive+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(U1-TH_GPIO1-Pad41)" class="Default">
+      <node ref="U1" pin="41" pinfunction="TH_GPIO1" pintype="passive+no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(U1-TH_GPIO2-Pad40)" class="Default">
+      <node ref="U1" pin="40" pinfunction="TH_GPIO2" pintype="passive+no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(U1-TH_GPIO3-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="TH_GPIO3" pintype="passive+no_connect"/>
+    </net>
+    <net code="24" name="unconnected-(U1-TH_GPIO7-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="TH_GPIO7" pintype="passive+no_connect"/>
+    </net>
+    <net code="25" name="unconnected-(U1-TH_GPIO10-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="TH_GPIO10" pintype="passive+no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(U1-TH_GPIO14-Pad20)" class="Default">
+      <node ref="U1" pin="20" pinfunction="TH_GPIO14" pintype="passive+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(U1-TH_GPIO15-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="TH_GPIO15" pintype="passive+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(U1-TH_GPIO16-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="TH_GPIO16" pintype="passive+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(U1-TH_GPIO17-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="TH_GPIO17" pintype="passive+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(U1-TH_GPIO18-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="TH_GPIO18" pintype="passive+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(U1-TH_GPIO19-Pad25)" class="Default">
+      <node ref="U1" pin="25" pinfunction="TH_GPIO19" pintype="passive+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(U1-TH_GPIO20-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="TH_GPIO20" pintype="passive+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U1-TH_GPIO21-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="TH_GPIO21" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U1-TH_GPIO35-Pad32)" class="Default">
+      <node ref="U1" pin="32" pinfunction="TH_GPIO35" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1-TH_GPIO36-Pad33)" class="Default">
+      <node ref="U1" pin="33" pinfunction="TH_GPIO36" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1-TH_GPIO37-Pad34)" class="Default">
+      <node ref="U1" pin="34" pinfunction="TH_GPIO37" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-TH_GPIO38-Pad35)" class="Default">
+      <node ref="U1" pin="35" pinfunction="TH_GPIO38" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1-TH_GPIO39-Pad36)" class="Default">
+      <node ref="U1" pin="36" pinfunction="TH_GPIO39" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-TH_GPIO40-Pad37)" class="Default">
+      <node ref="U1" pin="37" pinfunction="TH_GPIO40" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-TH_GPIO41-Pad38)" class="Default">
+      <node ref="U1" pin="38" pinfunction="TH_GPIO41" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U1-TH_GPIO42-Pad39)" class="Default">
+      <node ref="U1" pin="39" pinfunction="TH_GPIO42" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1-TH_GPIO43-Pad43)" class="Default">
+      <node ref="U1" pin="43" pinfunction="TH_GPIO43" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U1-TH_GPIO44-Pad42)" class="Default">
+      <node ref="U1" pin="42" pinfunction="TH_GPIO44" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U1-TH_GPIO45-Pad30)" class="Default">
+      <node ref="U1" pin="30" pinfunction="TH_GPIO45" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U1-TH_GPIO46-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="TH_GPIO46" pintype="passive+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U1-TH_GPIO47-Pad28)" class="Default">
+      <node ref="U1" pin="28" pinfunction="TH_GPIO47" pintype="passive+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U1-TH_GPIO48-Pad29)" class="Default">
+      <node ref="U1" pin="29" pinfunction="TH_GPIO48" pintype="passive+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U2-GAIN-Pad4)" class="Default">
+      <node ref="U2" pin="4" pinfunction="GAIN" pintype="passive+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U2-SD_MODE-Pad3)" class="Default">
+      <node ref="U2" pin="3" pinfunction="SD_MODE" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

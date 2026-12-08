@@ -10,7 +10,7 @@ public:
   bool begin();
   void render(size_t station, const StationMenu& menu, uint8_t volume,
               bool selecting, uint32_t remaining, AudioStatus status,
-              const StreamMetadata& metadata);
+              const StreamMetadata& metadata, bool muted = false);
 private:
   void line(const char* text, int16_t y, uint32_t elapsed);
   Adafruit_SH1106G sh1106_{128, 64, &Wire, -1};

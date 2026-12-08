@@ -42,35 +42,57 @@ void RadioApp::stationsChanged() {
   menu_.reset();
   volumeMode();
   saveSettings(millis());
-  audio_.request(currentStationId_, stationStore.at(station_).url.c_str(), volume_);
+  requestAudio();
+}
+void RadioApp::requestAudio() {
+  audio_.request(currentStationId_, stationStore.at(station_).url.c_str(), muted_ ? 0 : volume_);
+}
+void RadioApp::setMuted(bool muted) {
+  muted_ = muted;
+  volumeMode();
+  requestAudio();
 }
 void RadioApp::volumeMode() {
   selecting_ = false;
-  encoder_.range(Config::MAX_VOLUME, volume_, false);
+  // Wrapping while muted also detects a wake-up turn at either volume limit.
+  encoder_.range(Config::MAX_VOLUME, volume_, muted_);
   dirty_ = true;
 }
 void RadioApp::update() {
   network_.update(millis());
   web_.update();
   const uint32_t now = millis();
+  const auto button = encoder_.buttonEvent();
+  bool restoredByRotation = false;
   // Rotation before click: simultaneous confirmation uses the latest selection.
   if (encoder_.changed()) {
-    if (selecting_) menu_.select(size_t(encoder_.value()));
+    if (muted_) {
+      setMuted(false);
+      encoder_.consumePress();
+      restoredByRotation = true;
+    } else if (selecting_) menu_.select(size_t(encoder_.value()));
     else {
       volume_ = uint8_t(encoder_.value());
       lastVolumeChange_ = now;
-      audio_.request(currentStationId_, stationStore.at(station_).url.c_str(), volume_);
+      requestAudio();
     }
     lastActivity_ = now;
     dirty_ = true;
   }
-  if (encoder_.clicked()) {
+  if (muted_ && button == EncoderInput::ButtonEvent::Pressed) {
+    setMuted(false);
+    encoder_.consumePress(); // Holding/releasing the wake-up press has no other action.
+    lastActivity_ = now;
+  } else if (!restoredByRotation && button == EncoderInput::ButtonEvent::LongPressed) {
+    setMuted(true);
+    lastActivity_ = now;
+  } else if (!restoredByRotation && button == EncoderInput::ButtonEvent::Clicked) {
     if (selecting_) {
       const StationMenu::Action action = menu_.activate(station_);
       if (action == StationMenu::Action::Play) {
         currentStationId_ = stationStore.at(station_).id;
         saveSettings(now);
-        audio_.request(currentStationId_, stationStore.at(station_).url.c_str(), volume_);
+        requestAudio();
         volumeMode();
       } else if (action == StationMenu::Action::Close) {
         volumeMode();
@@ -95,7 +117,7 @@ void RadioApp::update() {
     const char* streamUrl = stationStore.at(station_).url.c_str();
     if (!audio_.readMetadata(metadata_) || metadata_.station != currentStationId_ ||
         strcmp(metadata_.sourceUrl, streamUrl)) metadata_.clear(currentStationId_, streamUrl);
-    display_.render(station_, menu_, volume_, selecting_, remaining, audio_.status(), metadata_);
+    display_.render(station_, menu_, volume_, selecting_, remaining, audio_.status(), metadata_, muted_);
     lastFrame_ = now;
     dirty_ = false;
   }

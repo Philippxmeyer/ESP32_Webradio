@@ -1,3 +1,17 @@
 .build-deps/
 .build/
 .build-tests/
+
+# Private WLAN-Zugangsdaten (auch lokale Sicherungskopien)
+/wifi-config.h
+/wifi-config.h.*
+
+# Lokale Python- und KiCad-Arbeitsdateien
+__pycache__/
+*.py[cod]
+*.kicad_prl
+*-backups/
+fp-info-cache
+*-render.log
+/hardware/kicad/preview/svg-export.log
+.DS_Store

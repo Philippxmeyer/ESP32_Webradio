@@ -1,22 +1,69 @@
 # ESP32 Webradio
 
-Modularer Arduino-Sketch fuer einen klassischen Dual-Core ESP32 (WROOM/DevKit oder WROVER) mit einem MAX98357A fuer Mono oder zwei MAX98357A fuer Stereo und 128x64-I2C-OLED. Kein ESP32-C3/S2. Die Pinbelegung ist fuer einen klassischen ESP32 vorgesehen.
+Modularer Arduino-Sketch fuer den **ESP32-S3 SuperMini** mit einem MAX98357A fuer Mono oder zwei MAX98357A fuer Stereo und 128x64-I2C-OLED. Die aktuelle Pinbelegung in `Config.h` ist fuer den S3 SuperMini eingerichtet. Klassische Dual-Core-ESP32 (WROOM/DevKit oder WROVER) benoetigen die unten angegebene alternative Pinbelegung. ESP32-C3/S2 sind nicht vorgesehen.
+
+## Projektueberblick
+
+| Bereich | Einstieg |
+|---|---|
+| Firmware | `ESP32_Webradio.ino`, Einstellungen in `Config.h`, private WLAN-Datei siehe unten |
+| Spotify | [Einrichtung und Bedienung](docs/SPOTIFY.md), Bridge in `tools/spotify_bridge.py` |
+| Platine Rev B | [Bestueckung, Anschluesse und Reproduktion](hardware/kicad/README.txt), KiCad-Projekt `hardware/kicad/Webradio-S3.kicad_pro` |
+| Fertigungsdaten | `hardware/kicad/fabrication/`, aeltere Rev A unter `hardware/revisions/` |
+| Gehaeuse | [Montage und Druck](projekte/webradio_gehaeuse/montage_druck.html), [PDF](projekte/webradio_gehaeuse/montage_druck.pdf), parametrische Quelle `projekte/webradio_gehaeuse/gehaeuse.py` |
+| 3D-Druck und CAD | STEP/STL-Dateien unter `projekte/webradio_gehaeuse/exports/`; Modellierung mit CadQuery 2.8.0 |
+
+Die Rev-B-Platine bietet alternative Aufnahmen fuer ESP32-S3-DevKitC-1 und S3 Mini/S3-Zero; die Mini-Pinfolge unterscheidet sich vom SuperMini aus Rev A. Nur ein Modul bestuecken und die konkrete Modulvariante anhand der Platinenanleitung pruefen. Platine und Gehaeuse sind bisher nicht physisch erprobt.
 
 ## Einrichtung
 
-1. In `Config.h` WLAN-Name und Passwort eintragen.
+1. `wifi-config.example.h` nach `wifi-config.h` kopieren und **nur in der Kopie** WLAN-Name und Passwort eintragen. `wifi-config.h` wird durch `.gitignore` ausgeschlossen. In `Config.h` stehen die oeffentlichen Hardware- und Programmeinstellungen.
 2. Displaycontroller pruefen: `OLED_SH1106 = true` fuer SH1106, `false` fuer SSD1306. Defaultadresse 0x3C, alternativ oft 0x3D. Die Diagonale allein legt den Controller nicht fest.
 3. Die Standard-Senderliste und der Gruppenbaum stehen in `Stations.h`. Nach dem Hochladen kannst du Sender im Webinterface hinzufuegen, bearbeiten, loeschen, Gruppen zuordnen und sortieren. Auch Gruppen, Untergruppen und der Hostname sind dort bearbeitbar. Die im Webinterface gespeicherte Liste hat Vorrang vor der Standardliste. Direkte MP3/AAC-Streams bevorzugen; M3U/PLS werden von der Audiobibliothek aufgeloest.
 4. Bibliotheken: Ai Esp32 Rotary Encoder 1.7, Adafruit GFX, Adafruit SH110X, Adafruit SSD1306 und Adafruit BusIO. Beide Displaybibliotheken werden zum Kompilieren benoetigt.
 5. **ESP32-audioI2S Version 3.0.12** von https://github.com/schreibfaul1/ESP32-audioI2S/releases/tag/3.0.12 installieren (Arduino IDE: ZIP-Bibliothek hinzufuegen). Die neueste Version ist kein kompatibler Ersatz fuer diese Konfiguration. Fuer den lokalen CLI-Build liegt die Version unter `.build-deps/ESP32-audioI2S-3.0.12`.
-6. Board `ESP32 Dev Module`, Flash mindestens 4 MB, Partition `Huge APP (3MB No OTA/1MB SPIFFS)`. PSRAM bei WROVER aktivieren; fuer einfache MP3-Streams ist es bei dieser Bibliotheksversion nicht zwingend notwendig.
+6. Boardpaket **esp32 von Espressif Systems 3.3.12** im Boardverwalter installieren. Fuer den S3 SuperMini: Board `ESP32S3 Dev Module`, Flash `4MB`, Partition `Huge APP (3MB No OTA/1MB SPIFFS)`, `USB CDC On Boot: Enabled` und `PSRAM: Disabled`. Diese Konfiguration benoetigt mindestens 4 MB Flash und setzt kein PSRAM voraus. Abweichende Flash-/PSRAM-Varianten erst nach Pruefung der konkreten Hardware einstellen. Fuer klassische ESP32 das Board `ESP32 Dev Module` waehlen und die Pins anpassen; bei WROVER kann vorhandenes PSRAM aktiviert werden.
 7. In `Config.h` den Audiomodus mit `AUDIO_MONO` waehlen (siehe unten), danach neu kompilieren und auf den ESP32 hochladen.
 
-CLI im Projektordner:
+### Private WLAN-Konfiguration
+
+Im Sketchordner mit `ESP32_Webradio.ino` einmalig eine lokale Konfiguration anlegen:
 
 ```powershell
-arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=huge_app --libraries .build-deps --build-path .build .
+Copy-Item wifi-config.example.h wifi-config.h
 ```
+
+Unter Linux entsprechend `cp wifi-config.example.h wifi-config.h` verwenden. Danach in `wifi-config.h` die beiden Platzhalter ersetzen. Eine bereits eingerichtete Datei behalten und nicht erneut mit der Vorlage ueberschreiben. Die Namen `Config::WIFI_SSID` und `Config::WIFI_PASSWORD` bleiben fuer den Sketch erhalten. Fehlt die private Datei, bricht der Build mit einem Hinweis auf die Vorlage ab.
+
+Nur `wifi-config.example.h` mit Platzhaltern wird versioniert. Die privaten Zugangsdaten gehoeren weder in Commits noch in Issues, Screenshots oder Build-Logs. Die Firmware enthaelt die Zugangsdaten ebenfalls: `.build/` und daraus kopierte BIN-/ELF-Dateien privat halten. `.gitignore` schuetzt keine Dateien, die bereits versioniert wurden; zur Kontrolle `git ls-files -- wifi-config.h` ausfuehren (erwartet: keine Ausgabe). Wurden echte Zugangsdaten bereits veroeffentlicht, muessen sie geaendert werden.
+
+### Build und Upload fuer ESP32-S3 SuperMini
+
+PowerShell im Sketchordner oeffnen. Die Abhaengigkeiten aus den Schritten oben muessen installiert sein. Fuer die lokale Audiobibliothek das ZIP der Version 3.0.12 nach `.build-deps/ESP32-audioI2S-3.0.12` entpacken; dieser Ordner wird ebenfalls nicht versioniert.
+
+```powershell
+$fqbn = 'esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=4M,PartitionScheme=huge_app,PSRAM=disabled'
+arduino-cli compile --fqbn "$fqbn" --libraries .build-deps --output-dir .build/esp32-s3-mini .
+```
+
+Nach erfolgreichem Build auf den lokalen USB-Port hochladen (`COM10` bei Bedarf durch den eigenen Port ersetzen):
+
+```powershell
+arduino-cli board list
+arduino-cli upload -p COM10 --fqbn "$fqbn" --input-dir .build/esp32-s3-mini
+```
+
+Build und Upload verwenden dieselbe Boardkonfiguration. Wurde ESP32-audioI2S 3.0.12 stattdessen global als Arduino-Bibliothek installiert, kann `--libraries .build-deps` beim Build entfallen.
+
+Die Befehle verwenden relative Pfade zum Sketchordner. Bei einem Netzlaufwerk haengt der absolute Pfad von der Freigabe ab: Zeigt `Z:` auf `/home/pi/Arduino`, beginnt der Projektpfad mit `Z:\ESP32_Webradio\ESP32_Webradio`; bei einer Freigabe von `/home/pi` mit `Z:\Arduino\ESP32_Webradio\ESP32_Webradio`. Den Upload-Ordner vorab mit `Test-Path .build/esp32-s3-mini` pruefen. In PowerShell keinen `\` an das Befehlsende haengen.
+
+Fuer klassische ESP32 mit angepassten Pins stattdessen `esp32:esp32:esp32:PartitionScheme=huge_app` verwenden und die Artefakte in einem eigenen Ordner halten.
+
+## Kompilierfehler unter Windows
+
+- **Warnung `library Audio ... sam` oder Fehler zu `Dacc`, `IRQn_Type` und `Audio audio`:** Die IDE verwendet die falsche Bibliothek. Den Ordner `C:\Users\<Benutzername>\Documents\Arduino\libraries\Audio` aus dem Arduino-Bibliotheksverzeichnis verschieben (nur Umbenennen innerhalb von `libraries` reicht nicht). Danach [ESP32-audioI2S 3.0.12 als ZIP](https://github.com/schreibfaul1/ESP32-audioI2S/archive/refs/tags/3.0.12.zip) herunterladen und ueber **Sketch > Bibliothek einbinden > .ZIP-Bibliothek hinzufuegen** installieren. IDE neu starten und erneut kompilieren. `#include <Audio.h>` ist fuer ESP32-audioI2S korrekt und bleibt bestehen.
+- Bei mehreren Treffern fuer `Audio.h` in der Buildausgabe kontrollieren, dass **ESP32-audioI2S** verwendet wird. Die Arduino-Bibliothek **Audio** fuer SAM-Boards ist fuer diesen Sketch ungeeignet. Die dokumentierte Version 3.0.12 verwenden.
+- **`WebServer has no member named hasRaw`:** Die aktuelle `RadioWeb.cpp` verwenden. Der Handler prueft den Content-Type vor `raw()` und benoetigt `hasRaw()` nicht. Dadurch werden Multipart-Uploads ignoriert, bevor auf den nur fuer rohe Anfragekoerper vorhandenen Kontext zugegriffen wird. Eine Aenderung der installierten WebServer-Bibliothek ist nicht erforderlich.
 
 ## Mono / Stereo
 
@@ -31,19 +78,21 @@ Der Audiomodus wird beim Kompilieren in `Config.h` festgelegt:
 
 ## Verdrahtung
 
-| Bauteil | Anschluss | ESP32 |
-|---|---|---|
-| OLED | SDA | GPIO21 |
-| OLED | SCL | GPIO22 |
-| OLED | VCC / GND | 3.3V / GND |
-| Encoder | CLK / A | GPIO32 |
-| Encoder | DT / B | GPIO33 |
-| Encoder | SW | GPIO27 |
-| Encoder | + / GND | 3.3V / GND |
-| MAX98357A (bei Stereo beide) | BCLK | GPIO26 |
-| MAX98357A (bei Stereo beide) | LRC / WS | GPIO25 |
-| MAX98357A (bei Stereo beide) | DIN | GPIO23 |
-| MAX98357A (bei Stereo beide) | VIN / GND | 5V / GND |
+Die S3-Spalte entspricht den aktuellen Konstanten in `Config.h`. Die klassische ESP32-Spalte ist eine alternative Belegung und muss dort vor dem Build eingetragen werden. Die vorhandenen Gehaeuse-/Platinenunterlagen koennen andere Boardvarianten abbilden; die Anschluesse mit dem verwendeten Board abgleichen.
+
+| Bauteil | Anschluss | ESP32-S3 SuperMini (aktuell) | Klassischer ESP32 (Alternative) |
+|---|---|---|---|
+| OLED | SDA | GPIO8 | GPIO21 |
+| OLED | SCL | GPIO9 | GPIO22 |
+| OLED | VCC / GND | 3.3V / GND | 3.3V / GND |
+| Encoder | CLK / A | GPIO4 | GPIO32 |
+| Encoder | DT / B | GPIO5 | GPIO33 |
+| Encoder | SW | GPIO6 | GPIO27 |
+| Encoder | + / GND | 3.3V / GND | 3.3V / GND |
+| MAX98357A (bei Stereo beide) | BCLK | GPIO12 | GPIO26 |
+| MAX98357A (bei Stereo beide) | LRC / WS | GPIO13 | GPIO25 |
+| MAX98357A (bei Stereo beide) | DIN | GPIO11 | GPIO23 |
+| MAX98357A (bei Stereo beide) | VIN / GND | 5V / GND | 5V / GND |
 
 Alle Massen verbinden. Encoderkontakte schalten gegen GND, interne Pull-ups sind aktiviert. Bei umgekehrter Drehrichtung A/B tauschen; bei falscher Anzahl Schritte `ENCODER_STEPS` anpassen (typisch 4 oder 2). Keine 5V-Signale auf ESP32-GPIOs.
 
@@ -69,6 +118,9 @@ Details zur Kanalwahl: [Adafruit MAX98357A Pinbelegung](https://learn.adafruit.c
 ## Bedienung
 
 - Drehen: Lautstaerke 0 bis 21, ohne Beschleunigung.
+- Langer Druck (800 ms): Ton stummschalten, auch aus der Senderauswahl. Die Auswahl wird dabei verworfen; unten im Display steht `STUMM`. Der Stream laeuft weiter.
+- Bei Stummschaltung: Erneuter Druck schaltet sofort nach der Entprellung wieder ein, unabhaengig davon, wie lange er gehalten wird. Auch die erste Drehung schaltet wieder ein, in beiden Richtungen und an den Lautstaerkegrenzen. Diese Eingabe oeffnet kein Menue und aendert die gemerkte Lautstaerke nicht; weitere Drehungen regeln sie wie gewohnt.
+- Stummschaltung behaelt die eingestellte Lautstaerke und wird nicht dauerhaft gespeichert. Nach dem Einschalten gilt wieder die gespeicherte Lautstaerke.
 - Einmal klicken (loslassen): Gruppen-Uebersicht oeffnen; aktueller Sender laeuft weiter.
 - Drehen: Gruppe, Untergruppe, Sender oder den letzten Eintrag `zurueck` markieren. Jede Ebene laeuft zyklisch.
 - Gruppe anklicken: Untergruppen oder Sender dieser Gruppe oeffnen.
@@ -106,11 +158,11 @@ python3 tools/render_oled_demos.py
 python3 tools/render_oled_demos.py --gfx-library /pfad/zur/Adafruit_GFX_Library
 ```
 
-Benoetigt werden Python 3, `g++` und die bereits verwendete Adafruit-GFX-Bibliothek; zusaetzliche Python-Pakete sind nicht erforderlich.
+Benoetigt werden Python 3, `g++` und die bereits verwendete Adafruit-GFX-Bibliothek; zusaetzliche Python-Pakete sind nicht erforderlich. Die Demo verwendet die WLAN-Platzhalter aus `wifi-config.example.h` und benoetigt keine private `wifi-config.h`.
 
 ## Senderverwaltung im Browser
 
-Nach dem Hochladen im selben WLAN zunaechst `http://webradio.local` oeffnen; nach einer Hostnamen-Aenderung entsprechend `http://<hostname>.local`. Falls das Geraet mDNS nicht unterstuetzt, die ESP32-IP aus der Router-Geraeteliste oder dem seriellen Monitor (115200 Baud) verwenden: `http://<IP-Adresse>/`. Der Webserver laeuft auf Port 80; WLAN-Daten werden weiterhin in `Config.h` eingetragen.
+Nach dem Hochladen im selben WLAN zunaechst `http://webradio.local` oeffnen; nach einer Hostnamen-Aenderung entsprechend `http://<hostname>.local`. Falls das Geraet mDNS nicht unterstuetzt, die ESP32-IP aus der Router-Geraeteliste oder dem seriellen Monitor (115200 Baud) verwenden: `http://<IP-Adresse>/`. Der Webserver laeuft auf Port 80; WLAN-Daten werden ausschliesslich in der lokalen `wifi-config.h` eingetragen.
 
 - **Sender hinzufuegen:** Name, HTTP(S)-Stream-URL, vorhandene Gruppe und Position eintragen, dann **Uebernehmen**.
 - **Bearbeiten:** Name, URL, Gruppe oder Listenposition aendern. Auch die Untergruppen sunshine live und bigFM stehen zur Auswahl; Startseite bedeutet direkt in der Gruppen-Uebersicht.
@@ -143,12 +195,20 @@ Der Zugriff erfolgt ohne Login im lokalen WLAN. Schreibanfragen brauchen einen v
 
 Technischer Hintergrund zur Persistenz: [Espressif NVS-Dokumentation](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-reference/storage/nvs_flash.html). Der Listenspeicher verwendet einen einzelnen NVS-Blob und aktiviert neue Daten erst nach erfolgreichem Schreiben.
 
+## Spotify-Wiedergabe
+
+Spotify ist ueber eine Spotify-Connect-Bridge auf einem laufenden Raspberry Pi/Linux-PC nutzbar. Die Weboberflaeche bietet **Spotify einrichten** zum Vorbereiten des Bridge-Streams als gespeicherten Sender. Am Encoder den Sender Spotify waehlen; Anmeldung, Titelwahl und Pause erfolgen in der Spotify-App. Voraussetzung ist Spotify Premium.
+
+**[Zugang, Installation und kompletter Workflow](docs/SPOTIFY.md)**: Bridge starten, Stream-Adresse eintragen, Spotify Connect verbinden, taegliche Bedienung, Kontowechsel, optionaler Autostart und Diagnose/Testton. Die Implementierung liegt in `tools/spotify_bridge.py`; sie liefert bei Pausen Stille und begrenzt langsame Hoerer. Titelmetadaten werden derzeit nicht zum OLED uebertragen.
+
 ## Module
 
 | Datei | Aufgabe |
 |---|---|
 | ESP32_Webradio.ino | Einstieg |
-| Config.h | Zugangsdaten, Pins, Displaytyp, Mono-/Stereomodus, Zeitwerte |
+| Config.h | Pins, Displaytyp, Mono-/Stereomodus, Zeitwerte; bindet die private WLAN-Konfiguration ein |
+| wifi-config.example.h | Versionierte Vorlage mit WLAN-Platzhaltern |
+| wifi-config.h | Lokale WLAN-Zugangsdaten; durch Git ignoriert |
 | Stations.h | Standard-Senderliste und Gruppenbaum |
 | StationStore.* | Sender, Gruppen und Hostname, stabile IDs, Validierung und gemeinsame NVS-Persistenz |
 | RadioWeb.* | Lokaler HTTP-Server, API, mDNS und angekuendigter Neustart bei Hostnamenwechsel |
@@ -163,11 +223,62 @@ Technischer Hintergrund zur Persistenz: [Espressif NVS-Dokumentation](https://do
 
 Audio wird ausschliesslich von einer Task angesprochen. Die Queue enthaelt immer den neuesten vollstaendigen Sollzustand (Sender und Lautstaerke). Dadurch koennen blockierende Stream-Verbindungen die Bedienung nicht anhalten. Netzwerkverbindungen haben begrenzte Timeouts. Displayuebertragungen sind auf maximal 20 Hz begrenzt. Metadaten werden als feste Kopie ueber eine separate FreeRTOS-Queue an die Oberflaeche uebergeben. Ein Mutex schuetzt gemeinsame Metadaten auch bei Callbacks aus der separaten Decoder-Task der Audiobibliothek. Beim Senderwechsel, Verbindungsverlust und jedem neuen Verbindungsversuch werden sie geloescht. Textpuffer sind begrenzt (Interpret 191, Titel/Beschreibung 255, Homepage 191 Zeichen, bis zu acht weitere ID3-Felder mit je 159 Zeichen); laengere Angaben werden gekuerzt. UTF-8 und Latin-1 werden fuer den CP437-Displayfont umgesetzt, einschliesslich Umlauten; nicht darstellbare Zeichen erscheinen als Fragezeichen. Die Bibliothek 3.0.12 stellt ICY-Genre nicht bereit; angezeigt werden nur die von ihren Callbacks und Audioparametern verfuegbaren Angaben.
 
+## Stabilere Stream-Wiedergabe
+
+Beim WLAN-Verbindungsaufbau werden alle Kanaele durchsucht und passende
+Zugangspunkte nach Signalstaerke ausgewaehlt (hilfreich bei Mesh/Repeatern mit
+gleicher SSID). Der WLAN-Energiesparmodus bleibt ausgeschaltet. Eine bestehende
+Verbindung wird nicht fuer Hintergrundscans unterbrochen. Nach einem Ausfall
+hat die automatische Wiederverbindung bis zu 15 Sekunden Zeit, bevor der
+zusaetzliche Wiederverbindungsversuch erfolgt.
+
+Der Eingabepuffer fuer komprimierte Audiodaten wird vor der ersten
+Stream-Verbindung konfiguriert: bis zu **64 KiB RAM** statt bisher 16.000 Bytes,
+bei aktiviertem und verfuegbarem PSRAM **640 KiB PSRAM**. Ohne PSRAM wird bei
+knappem oder fragmentiertem Heap auf 32/16 KiB reduziert; 128 KiB freier Heap
+und ein zusammenhaengender 64-KiB-Block werden bei der Vergroesserung fuer
+Decoder, TLS und Webserver beruecksichtigt. Die Bibliothek reserviert intern
+zusaetzlich 2 KiB (RAM) bzw. 16 KiB (PSRAM) fuer vollstaendige Frames.
+Rund 62 KiB nutzbarer RAM-Puffer entsprechen bei 128 kBit/s etwa vier Sekunden
+Audio, **wenn der Stream diesen Vorrat liefert**. Die Bibliothek beginnt die
+Wiedergabe weiterhin nach ihrem eigenen Startschwellwert; dies ist keine feste
+viersekuendige Vorpufferzeit. Ein dauerhaft zu langsamer Stream kann auch mit
+groesserem Puffer aussetzen.
+
+Das Nachladen laeuft mit Prioritaet 2 auf dem Anwendungskern (Kern 1 bei
+Dual-Core), oberhalb der Bedienoberflaeche und unterhalb des Audio-Decoders.
+HTTP-/HTTPS-Verbindungen bekommen 3/5 Sekunden Zeit. Die Einstellungen fuer
+Puffer, Heapreserve und Diagnoseintervall stehen in `Config.h`.
+
+Im seriellen Monitor mit **115200 Baud** erscheinen WLAN-Verbindungswechsel
+mit Empfangsstaerke/Kanal und alle zehn Sekunden Empfangsstaerke, tatsaechlicher
+Pufferfuellstand/-groesse und freier interner Heap. Zum Pruefen mehrere Minuten
+laufen lassen, dabei OLED/Encoder und Weboberflaeche bedienen; anschliessend
+einen WLAN-Ausfall und die Wiederverbindung testen. Wiederholt fast leere
+Puffer trotz bestehender Verbindung sind ein Hinweis auf unzureichenden
+Datennachschub; die RSSI-Werte helfen bei der Einordnung.
+
+Am 12.11.2026 bestanden die vollstaendigen Builds mit Arduino-ESP32 3.3.12
+und der lokalen ESP32-audioI2S 3.0.12 fuer ESP32 (1.500.208 Bytes Flash,
+61.016 Bytes statischer RAM) und ESP32-S3 ohne PSRAM (1.473.449 Bytes Flash,
+60.304 Bytes statischer RAM), jeweils mit `huge_app`. Die Hosttests unter
+`.build-tests/stream/` prueften Heapgrenzen/Fragmentierung, Task-Prioritaet und
+Kernwahl, Sender-/Lautstaerkewechsel sowie WLAN-/Stream-Wiederverbindung
+inklusive millis-Ueberlauf. AddressSanitizer und UndefinedBehaviorSanitizer
+meldeten dabei keine Fehler; LeakSanitizer musste wegen der Testumgebung
+deaktiviert werden. Ein Hoertest und Messwerte am Radio stehen aus.
+
 ## Hardwarepruefung
 
 Nach Eintragen der WLAN-Daten pruefen: Start und Wiedergabe, Lautstaerkegrenzen, Gruppen-Uebersicht, Untergruppen unter Elektro & Dance, `zurueck` auf jeder Ebene, Listenumsprung einschliesslich `zurueck`, Senderauswahl ohne sofortige Umschaltung, Bestaetigung, Abbruch nach 5 Sekunden, Neustart der Frist durch Drehen, Listenumsprung und Wiederverbindung nach WLAN-Ausfall. Zusaetzlich Mono mit einem Stereo-Testsignal pruefen: Sowohl ein nur links als auch ein nur rechts vorhandenes Signal muss aus dem einzelnen Lautsprecher hoerbar sein. Fuer Stereo `AUDIO_MONO = false` setzen, neu hochladen und mit einem Links-/Rechts-Testsignal pruefen, dass jeder Lautsprecher nur seinen Kanal wiedergibt. Ein erfolgreicher Build ersetzt diesen Test am angeschlossenen Geraet nicht.
 
 ## Bisherige Validierung
+
+Am **08.12.2026** bestand der vollstaendige Build des aktuellen Projektstands fuer ESP32-S3 mit Arduino-ESP32 3.3.12, ESP32-audioI2S 3.0.12, USB-CDC, 4 MB Flash, `huge_app` und deaktiviertem PSRAM: **1.473.037 Bytes Flash (46 %)** und **60.488 Bytes statischer RAM (18 %)**. Dabei wurde die WLAN-Vorlage verwendet. Auch der Fehlerhinweis bei fehlender `wifi-config.h` und deren Git-Ausschluss wurden geprueft.
+
+Alle **11 Spotify-Bridge-Tests** unter `tests/test_spotify_bridge.py` bestanden, einschliesslich lokalem HTTP-Streaming mit FFmpeg und zwei MP3-Hoerern. Der vorhandene Browser-Test `tests/test_spotify_ui.cjs` bestand bei 320/390/768/1440 Pixel Breite. KiCad 9.0.2 meldete fuer den aktuellen Rev-B-Stand **0 DRC-Verstoesse, 0 offene Verbindungen und 0 ERC-Verstoesse**. Die 45 Gehaeuse-Dateien stimmen mit den Groessen und SHA256-Pruefsummen in `exports/lieferumfang.json` ueberein. Die bestehenden CAD-Geometrieberichte wurden mitgeliefert; die Modelle wurden fuer diese Veroeffentlichung nicht neu erzeugt. Hoer-, Fertigungs-, Druck- und Montagepruefungen an der Hardware stehen weiterhin aus.
+
+Die Stummschaltung wurde am 13.11.2026 mit der echten Encoder-, App- und Menue-Logik unter UndefinedBehaviorSanitizer auf dem PC geprueft: 800-ms-Schwelle, Entprellung, kein Klick nach langem Druck, Einschalten durch kurzen/lange gehaltenen Druck oder Drehung, gleichzeitige Eingaben, beide Drehrichtungen an den Lautstaerkegrenzen, Erhalt der Lautstaerke/NVS-Werte, Senderaenderung bei Stummschaltung, Menue-Bestaetigung/Timeout und millis()-Ueberlauf. Auch die echte Displaydarstellung mit Adafruit GFX bestand fuer SH1106 und SSD1306: `STUMM` im reservierten unteren Bereich, Verbindungsstatus und bisherige Wiedergabe-/Menueansichten. Alle Pruefungen sowie die vollstaendigen Builds mit Arduino-ESP32 3.3.12 und `huge_app` bestanden: ESP32 (1.500.484 Bytes Flash, 61.016 Bytes statischer RAM) und ESP32-S3 ohne PSRAM (1.473.701 Bytes Flash, 60.304 Bytes statischer RAM). Testdateien: `.build-tests/mute/`. Treiber sind simuliert; ein Hoer- und Hardwaretest steht aus.
 
 Die Bedienlogik aus `RadioApp.cpp` wurde auf dem PC mit simuliertem Encoder, Audio und Zeitgeber geprueft: Lautstaerke, Vorschau ohne Umschaltung, Bestaetigung, Timeout exakt bei 5000 ms, Fristneustart durch Drehen und millis()-Ueberlauf. Alle diese Pruefungen bestanden. Das prueft die Zustandslogik, nicht die realen Treiber oder Hardware.
 

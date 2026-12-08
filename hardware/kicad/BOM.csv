@@ -1,0 +1,14 @@
+Reference,Value,Footprint,Notes
+U1,S3 DevKitC TH OR S3-Zero SMD,Webradio:ESP32_S3_DevKitC_TH_or_Zero_SMD,"ONE ONLY: ARCELI DevKitC-1 2x22 TH, OR Heemol ESP32-S3-Zero outer 18 pads SMD; USB left"
+U2,MAX98357A Adafruit #3006,Webradio:Adafruit_MAX98357A_Socket,Adafruit mono breakout; SD/MODE and GAIN left open for onboard defaults; speaker at breakout terminal
+J2,OLED XH-4 / BOTTOM,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"Bottom: JST B4B-XH-A; mating XHP-4; pin 1 GND, 2 3V3, 3 SCL, 4 SDA"
+J3,ENCODER XH-5 / BOTTOM,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,"Bottom: JST B5B-XH-A; mating XHP-5; pin 1 GND, 2 3V3, 3 SW, 4 DT, 5 CLK"
+J1,5V IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Regulated 5 V DC power input; 2 A recommended
+C1,470uF 10V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,"Bulk supply capacitor, radial 8 mm diameter"
+C2,100nF 16V,Capacitor_SMD:C_0805_2012Metric,"Local amplifier bypass, X7R"
+C3,10uF 10V,Capacitor_SMD:C_0805_2012Metric,"Local amplifier supply, X5R/X7R"
+C4,10uF 10V,Capacitor_SMD:C_0805_2012Metric,3.3 V peripheral supply bypass
+H1,M2.5,MountingHole:MountingHole_2.7mm_M2.5,Non-plated mounting hole; M2.5 nylon screw
+H2,M2.5,MountingHole:MountingHole_2.7mm_M2.5,Non-plated mounting hole; M2.5 nylon screw
+H3,M2.5,MountingHole:MountingHole_2.7mm_M2.5,Non-plated mounting hole; M2.5 nylon screw
+H4,M2.5,MountingHole:MountingHole_2.7mm_M2.5,Non-plated mounting hole; M2.5 nylon screw

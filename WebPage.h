@@ -443,6 +443,15 @@ static const char WEB_PAGE[] PROGMEM = R"WEBRADIO(<!doctype html>
         border-radius: 50%;
         margin-right: 7px;
       }
+      .spotify-help {
+        margin: 0 0 24px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow-wrap: anywhere;
+      }
+      .spotify-help p { max-width: 760px; line-height: 1.6; }
+      #spotify-error { color: #872d23; }
       .help {
         padding: 24px 0 35px;
         color: var(--muted);
@@ -677,6 +686,20 @@ static const char WEB_PAGE[] PROGMEM = R"WEBRADIO(<!doctype html>
             ><small id="group-total">Namen, Untergruppen und Reihenfolge</small>
           </button>
         </div>
+        <details class="spotify-help">
+          <summary>Spotify über Spotify Connect</summary>
+          <p>Eine Bridge auf einem laufenden Raspberry Pi oder Linux-PC verbindet deine
+            Spotify-App mit dem Radio. Du brauchst Spotify Premium. Die Anmeldung erfolgt
+            in der Spotify-App; Zugangsdaten werden am Radio nicht eingegeben.</p>
+          <p>Bridge mit <code>tools/spotify_bridge.py</code> starten (Installation und
+            Autostart: <code>docs/SPOTIFY.md</code> im Projekt). Dann hier die Stream-Adresse
+            als Sender speichern und am Encoder „Spotify“ wählen. In der Spotify-App unter
+            „Mit einem Gerät verbinden“ die Bridge „Webradio“ auswählen.</p>
+          <p>Titelwahl und Pause bedienst du in Spotify, die Lautstärke auch am Encoder.
+            Beim Wechsel zum Radio bei Bedarf zusätzlich in Spotify pausieren.
+            Titelinfos bleiben in der Spotify-App.</p>
+          <button id="spotify-open" type="button">Spotify einrichten</button>
+        </details>
         <div class="tools">
           <input
             id="search"
@@ -729,6 +752,31 @@ static const char WEB_PAGE[] PROGMEM = R"WEBRADIO(<!doctype html>
         </div>
       </div>
     </main>
+    <dialog id="spotify-editor" aria-labelledby="spotify-title">
+      <form id="spotify-form">
+        <div class="modal-head">
+          <h2 id="spotify-title">Spotify einrichten</h2>
+          <button id="spotify-close" type="button" class="close" aria-label="Schließen">×</button>
+        </div>
+        <p>Starte zuerst die Spotify-Bridge auf deinem Raspberry Pi oder Linux-PC.
+          Gib ihre lokale Stream-Adresse ein. Verwende die IP des Bridge-Rechners.</p>
+        <label class="field">
+          <span class="label">Stream-Adresse der Bridge</span>
+          <input id="spotify-url" type="url" required maxlength="255"
+            placeholder="http://192.168.1.50:8090/spotify.mp3"
+            inputmode="url" autocomplete="off" spellcheck="false" />
+          <small>Keine Spotify-Playlist- oder Titel-Links. Die Bridge muss weiterlaufen.</small>
+        </label>
+        <p id="spotify-error" role="alert"></p>
+        <p>Als Nächstes Gruppe und Position wählen, übernehmen und anschließend
+          „Änderungen speichern“. Danach am Encoder den Sender Spotify bestätigen
+          und in der Spotify-App das Gerät Webradio auswählen.</p>
+        <div class="dialog-actions">
+          <button id="spotify-cancel" type="button">Abbrechen</button>
+          <button type="submit" class="primary">Sender vorbereiten</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="editor" aria-labelledby="editor-title">
       <form id="station-form">
         <div class="modal-head">
@@ -1443,6 +1491,42 @@ static const char WEB_PAGE[] PROGMEM = R"WEBRADIO(<!doctype html>
       };
       $("close-editor").onclick = $("cancel-editor").onclick = () => $("editor").close();
       $("add").onclick = () => openEditor(-1);
+      $("spotify-open").onclick = () => {
+        $("spotify-error").textContent = "";
+        $("spotify-editor").showModal();
+        $("spotify-url").focus();
+      };
+      $("spotify-close").onclick = $("spotify-cancel").onclick = () =>
+        $("spotify-editor").close();
+      $("spotify-form").onsubmit = (e) => {
+        e.preventDefault();
+        const value = $("spotify-url").value.trim();
+        let parsed;
+        try { parsed = new URL(value); } catch {}
+        if (!parsed || parsed.protocol !== "http:" || !/^http:\/\/[^/?#]/.test(value) ||
+            parsed.username || parsed.password || parsed.search || parsed.hash ||
+            parsed.pathname !== "/spotify.mp3" || bytes(value) > 255 ||
+            /[^\x21-\x7e]|\\/.test(value) ||
+            /^(?:localhost|127(?:\.[0-9]+){3}|0\.0\.0\.0|\[::1\])$/i.test(parsed.hostname)) {
+          $("spotify-error").textContent =
+            "Bitte die lokale HTTP-Adresse der Bridge eingeben, z. B. http://192.168.1.50:8090/spotify.mp3. Kein Spotify-Link oder localhost.";
+          return;
+        }
+        const url = parsed.href;
+        const existing = rows.findIndex((s) => s.url === url);
+        if (existing < 0 && rows.length >= maxStations) {
+          $("spotify-error").textContent =
+            "Die Senderliste ist voll. Bitte zuerst einen Sender entfernen und erneut versuchen.";
+          return;
+        }
+        $("spotify-editor").close();
+        openEditor(existing);
+        if (existing < 0) {
+          $("name").value = "Spotify";
+          $("url").value = url;
+          $("editor-title").textContent = "Spotify als Sender";
+        }
+      };
       $("search").oninput = () => render();
       $("filter").onchange = () => render();
       $("reload").onclick = load;
